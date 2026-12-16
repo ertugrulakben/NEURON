@@ -47,7 +47,7 @@ INPUT → [Importance Router] → Critical? → CRYSTAL (exact KV store)
 ### Crystal Memory (Symbolic)
 - **What:** Key-value store with semantic indexing
 - **Stores:** Names, dates, numbers, code, specific facts
-- **Retrieval:** High-fidelity semantic matching (>95% cosine threshold)
+- **Retrieval:** Cosine-similarity matching (default threshold 0.5); a new item above 0.95 similarity to a stored one updates that entry instead of adding a duplicate
 - **Capacity:** ~10K items (with importance-weighted LRU eviction)
 
 ### Morph Layer (Neural)
@@ -60,7 +60,7 @@ INPUT → [Importance Router] → Critical? → CRYSTAL (exact KV store)
 
 ## Key Innovations
 
-### 1. Temporal Belief Graph (TBG) — NOVEL CONTRIBUTION
+### 1. Temporal Belief Graph (TBG) - NOVEL CONTRIBUTION
 
 **No existing memory system handles contradictions explicitly.** TBG tracks:
 
@@ -81,7 +81,7 @@ stats = memory.absorb(key2, text="Meeting at 4pm")  # Contradiction detected!
 print(stats["contradictions"])
 # [{"type": "value", "existing_value": "Meeting at 3pm", ...}]
 print(stats["belief_confidence"])
-# 0.4  — reduced due to conflict
+# 0.4  - reduced due to conflict
 
 # Query unresolved contradictions
 memory.get_contradictions()  # Returns unresolved conflicts
@@ -131,14 +131,13 @@ Unlike BudgetMem (2025) where both memories are text-based, NEURON uses fundamen
 ### Installation
 
 ```bash
-# From PyPI
-pip install neuron-memory
-
 # From source
 git clone https://github.com/ertugrulakben/neuron.git
 cd neuron
 pip install -e .
 ```
+
+NEURON is not published on PyPI. The `neuron-memory` package there is an unrelated project, so install from source.
 
 ### Basic Usage
 
@@ -156,12 +155,12 @@ memory = NEURON(d_model=512, crystal_size=5000)
 # Create embeddings (from your encoder of choice)
 embedding = torch.randn(512)
 
-# Absorb information — router decides where to store
+# Absorb information: the router decides where to store
 stats = memory.absorb(embedding, text="The project budget is $75,000")
-print(stats["decision"])  # "crystal" — detected money pattern
+print(stats["decision"])  # "crystal" - detected money pattern
 
 stats = memory.absorb(torch.randn(512), text="We discussed the approach")
-print(stats["decision"])  # "morph" — general information
+print(stats["decision"])  # "morph" - general information
 
 # Query the memory
 query = torch.randn(512)
