@@ -137,7 +137,7 @@ cd neuron
 pip install -e .
 ```
 
-NEURON is not published on PyPI. The `neuron-memory` package there is an unrelated project, so install from source.
+NEURON is not published on PyPI. The `neuron-memory` package there is an unrelated project, so install from source. The local package uses the same name, so do not list `neuron-memory` in a requirements file: pip would fetch the unrelated one.
 
 ### Basic Usage
 
